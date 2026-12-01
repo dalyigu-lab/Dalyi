@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>달달맘의 영어단어 30일</title>
+<meta name="theme-color" content="#FDE7ED">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="영어단어30일">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nanum+Pen+Script&family=Gowun+Dodum&family=Nunito:wght@600;800&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#FFFFFF; --ink:#342A2A; --ink-2:#6C5F5F; --ink-3:#A89B9B;
+  --pink:#F5A3B7; --pink-soft:#FDE7ED; --pink-b:#EE9DB1;
+  --lav:#F6E3F4; --lav-b:#E2A6D7;
+  --lime:#EAF7CB; --peach:#FFF3E6; --peach-b:#F7CDA4;
+  --blue:#4568CF; --blue-soft:#EAF0FC; --coral:#E3544B;
+  --hl:#FFD2DC; --hl-y:#FFE7A3; --hl-g:#D9F0B8;
+  --ok:#3E9B58; --ok-soft:#E8F6DF; --bad:#E3544B; --bad-soft:#FDE9E6;
+  --f-hand:'Gaegu','Gowun Dodum','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --f-pen:'Nanum Pen Script','Gaegu','Apple SD Gothic Neo',cursive;
+  --f-text:'Gowun Dodum','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+  --f-en:'Nunito','Avenir Next','Segoe UI',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{word-break:keep-all;overflow-wrap:anywhere;font-family:var(--f-hand);font-size:19px;line-height:1.5;-webkit-font-smoothing:antialiased;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{max-width:1120px;margin:0 auto;padding:16px 16px 56px}
+.tnum{font-variant-numeric:tabular-nums}
+.en{font-family:var(--f-en);font-weight:800;letter-spacing:.01em}
+.hl{background:linear-gradient(to bottom,transparent 55%,var(--hl) 55%,var(--hl) 92%,transparent 92%);padding:0 3px}
+.hl-y{background:linear-gradient(to bottom,transparent 55%,var(--hl-y) 55%,var(--hl-y) 92%,transparent 92%);padding:0 3px}
+.hl-g{background:linear-gradient(to bottom,transparent 55%,var(--hl-g) 55%,var(--hl-g) 92%,transparent 92%);padding:0 3px}
+.red{color:var(--coral)}
+.doodle{font-family:var(--f-pen);color:var(--coral);font-size:24px;line-height:1;display:inline-block;transform:rotate(-8deg);white-space:nowrap;pointer-events:none}
+.chr{display:block;flex:none;width:104px}
+.chr svg{display:block;width:100%;height:auto;overflow:visible}
+.bob{animation:bob 2.6s ease-in-out infinite}
+.hop{animation:hop .5s ease}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes hop{0%{transform:none}40%{transform:translateY(-10px) scale(1.05)}100%{transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@keyframes flip{from{opacity:0;transform:rotateX(70deg)}to{opacity:1;transform:none}}
+.bubble{position:relative;background:var(--lime);border:2.5px solid var(--ink);border-radius:46% 54% 48% 52% / 58% 50% 50% 42%;padding:12px 22px;text-align:center;font-weight:700}
+.bubble.l::after{content:'';position:absolute;left:-10px;bottom:22px;width:18px;height:18px;background:inherit;border-left:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(30deg) skewX(-10deg)}
+.bubble.b::after{content:'';position:absolute;left:34px;bottom:-10px;width:18px;height:18px;background:inherit;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(40deg)}
+.bubble.pink{background:var(--pink-soft);border-color:var(--pink-b);border-radius:18px}
+.bubble.pink::after{border-color:var(--pink-b)}
+.circ{display:inline-grid;place-items:center;width:36px;height:36px;border:2.5px solid var(--ink);border-radius:50%;font-size:20px;flex:none;font-weight:700}
+.btn{border:2.5px solid var(--ink);background:#fff;border-radius:999px;padding:6px 20px;font-size:21px;font-weight:700;transition:transform .12s;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{transform:translateY(-2px)} .btn:active{transform:none}
+.btn.pri{background:var(--coral);border-color:var(--coral);color:#fff}
+.btn.sm{font-size:18px;padding:3px 14px}
+.btn[disabled]{opacity:.45;cursor:default;transform:none}
+.acts{display:flex;justify-content:flex-end;gap:10px;margin-top:16px;flex-wrap:wrap}
+.spk{border:2.5px solid var(--blue);background:var(--blue-soft);color:var(--blue);border-radius:999px;width:46px;height:46px;display:inline-grid;place-items:center;font-size:22px;flex:none;transition:transform .12s}
+.spk:hover{transform:scale(1.08)} .spk:active{transform:scale(.95)}
+.spk.lg{width:96px;height:96px;font-size:44px;border-width:3px}
+
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px 24px;align-items:end;padding-block:6px 10px}
+.kicker{font-size:17px;color:var(--ink-2);margin:0}
+.brand{font-weight:700;font-size:clamp(44px,7.5vw,76px);line-height:1;margin:6px 0 0;letter-spacing:-.02em}
+.sub{font-size:21px;margin:12px 0 0;font-weight:700}
+.hero-c{display:flex;flex-direction:column;align-items:center;gap:14px;position:relative}
+.hero-c .pair{display:flex;align-items:flex-end;gap:6px}
+.hero-c .bubble{max-width:290px;font-size:20px}
+.hero-c .d1{position:absolute;left:0;bottom:24px}
+.panel{display:flex;flex-wrap:wrap;gap:14px;margin-block:12px 16px}
+.statbox{flex:1 1 420px;border:2.5px solid var(--lav-b);background:var(--lav);border-radius:6px;padding:12px 18px;display:flex;flex-wrap:wrap;gap:18px 26px;align-items:center}
+.statbox b{display:block;font-size:40px;line-height:1;white-space:nowrap}
+.statbox span{font-size:17px;color:var(--ink-2);white-space:nowrap}
+.who{display:grid;gap:2px}
+.who label{font-size:17px;color:var(--ink-2)}
+.who input{width:6.5em;font:inherit;font-size:22px;font-weight:700;border:0;border-bottom:2.5px dashed var(--lav-b);background:transparent;color:var(--ink);padding:0 2px}
+.who input:focus{outline:none;border-bottom-color:var(--coral)}
+.prog{flex:1 1 300px;border:2.5px solid var(--peach-b);border-radius:6px;padding:12px 18px;background:#fff;display:grid;gap:8px;align-content:center}
+.prog h3{margin:0;font-size:21px}
+.pbar{height:16px;border:2.5px solid var(--ink);border-radius:10px;overflow:hidden;background:#fff}
+.pbar i{display:block;height:100%;background:repeating-linear-gradient(-45deg,var(--pink) 0 8px,#F9BCCB 8px 16px);transform-origin:left;transition:transform .4s ease}
+.prog p{margin:0;font-size:18px;color:var(--ink-2)}
+.today{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;border:2.5px solid var(--pink-b);background:var(--pink-soft);border-radius:6px;padding:8px 14px;margin-bottom:16px;font-size:20px}
+.today.none{border-style:dashed;background:#fff;color:var(--ink-2);font-size:18px}
+.secth{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:22px 0 10px}
+.secth h2{margin:0;font-size:30px;display:flex;align-items:center;gap:8px}
+.legend{display:flex;gap:8px;flex-wrap:wrap;font-size:16px}
+.tag{border-radius:999px;padding:0 10px;border:2px solid;font-size:16px;white-space:nowrap;font-weight:700}
+.t-learn{border-color:var(--pink-b);color:#C2466A;background:var(--pink-soft)}
+.t-week{border-color:#9DC4F0;color:var(--blue);background:var(--blue-soft)}
+.t-rest{border-color:#B7DB8F;color:#4D8A2A;background:var(--lime)}
+.t-review{border-color:var(--lav-b);color:#8A4E8C;background:var(--lav)}
+.t-final{border-color:var(--coral);color:#fff;background:var(--coral)}
+.weeks{display:grid;gap:12px}
+.wrow{display:grid;grid-template-columns:76px repeat(7,minmax(0,1fr));gap:8px;align-items:stretch}
+.wrow.last{grid-template-columns:76px repeat(2,minmax(0,1fr)) minmax(0,5fr)}
+.wlab{display:grid;place-items:center;text-align:center;font-size:20px;font-weight:700;border:2.5px dashed var(--peach-b);border-radius:6px;line-height:1.1;padding:4px}
+.wlab small{display:block;font-size:14px;color:var(--ink-2);font-weight:400}
+.tile{position:relative;display:grid;grid-template-rows:auto 1fr auto;gap:2px;text-align:left;background:#fff;border:2.5px solid #E6DCDC;border-radius:6px;padding:8px 10px;min-height:118px;transition:transform .15s ease}
+.tile:hover{transform:translateY(-3px) rotate(-.6deg)} .tile:active{transform:none}
+.tile .dn{font-size:26px;font-weight:700;line-height:1}
+.tile .dn small{font-size:15px;color:var(--ink-3);font-weight:400}
+.tile .dl{font-size:15px;line-height:1.3;color:var(--ink-2)}
+.tile .dl .en{font-size:13px;color:var(--ink-3);font-weight:600;display:block;margin-top:2px}
+.tile.learn{border-color:var(--pink-b)} .tile.week{border-color:#9DC4F0;background:var(--blue-soft)} .tile.rest{border-color:#B7DB8F;background:#FAFDF3}
+.tile.review{border-color:var(--lav-b);background:var(--lav)} .tile.final{border-color:var(--coral);background:var(--pink-soft)}
+.tile.next{box-shadow:0 0 0 4px var(--hl-y);border-color:var(--ink)}
+.tile .nx{position:absolute;right:6px;top:-12px;font-family:var(--f-pen);color:var(--coral);font-size:22px;background:#fff;padding:0 4px;transform:rotate(6deg)}
+.tile .stamp{position:absolute;right:6px;top:6px;font-family:var(--f-pen);color:var(--coral);font-size:17px;border:2px solid var(--coral);border-radius:50%;width:46px;height:46px;display:grid;place-items:center;line-height:1;transform:rotate(12deg);opacity:.85;text-align:center}
+.stars{display:inline-flex;gap:1px} .stars svg{width:16px;height:16px}
+.tile .st{display:flex;align-items:center;justify-content:space-between;font-size:15px;color:var(--ink-3)}
+.method{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:6px;list-style:none;padding:0}
+.method li{border:2.5px solid var(--peach-b);border-radius:6px;padding:10px 14px;background:#fff;position:relative}
+.method li:nth-child(2n){border-color:var(--lav-b)} .method li:nth-child(3n){border-color:#9DC4F0}
+.method b{display:flex;gap:8px;align-items:center;font-size:21px}
+.method p{margin:6px 0 0;font-family:var(--f-text);font-size:15px;line-height:1.65}
+.note{margin-top:24px;font-size:18px;border:2.5px dashed var(--peach-b);border-radius:6px;padding:12px 18px}
+.note summary{cursor:pointer;font-weight:700}
+.note p,.note li{font-family:var(--f-text);font-size:15px;line-height:1.75}
+.note table{border-collapse:collapse;font-family:var(--f-text);font-size:14.5px;margin:8px 0;width:100%}
+.note th,.note td{border:1.5px solid #E6DCDC;padding:4px 8px;text-align:left;vertical-align:top}
+.note th{background:var(--peach)}
+
+/* day */
+.shead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding-block:2px 12px}
+.back{border:2.5px solid var(--ink);background:#fff;border-radius:999px;padding:3px 16px 3px 12px;font-size:18px;font-weight:700}
+.back:hover{background:var(--pink-soft)}
+.shead h2{font-size:34px;margin:0;line-height:1.1;display:flex;align-items:center;gap:10px}
+.shead .sp{flex:1}
+.rail{display:flex;gap:6px;list-style:none;margin:0 0 18px;padding:2px 2px 6px;overflow-x:auto}
+.rail li{font-size:17px;padding:2px 12px;border-radius:999px;border:2px solid #E6DEDE;color:var(--ink-3);white-space:nowrap;background:#fff}
+.rail li.on{border-color:var(--coral);color:var(--coral);background:var(--pink-soft);font-weight:700}
+.rail li.fin{color:var(--ink);border-color:var(--ink-3)}
+.rail li.fin::before{content:'✔ ';color:var(--coral)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+.card{position:relative;background:#fff;border:2.5px solid var(--peach-b);border-radius:6px;padding:16px 20px 20px;animation:pop .2s ease}
+.sec{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.sec h3{margin:0;font-size:28px;display:flex;align-items:center;gap:8px;line-height:1.1}
+.cnt{font-size:18px;color:#fff;background:#8B8080;border-radius:999px;padding:0 12px;white-space:nowrap}
+.qbar{height:10px;border:2px solid var(--ink);border-radius:8px;overflow:hidden;margin-bottom:14px;background:#fff}
+.qbar i{display:block;height:100%;background:repeating-linear-gradient(-45deg,var(--pink) 0 8px,#F9BCCB 8px 16px);transform-origin:left;transition:transform .3s ease}
+.ask{display:flex;gap:6px;align-items:flex-end;margin:0 0 14px}
+.ask .chr{width:80px}
+.ask .bubble{flex:1;font-size:21px;line-height:1.45;text-align:left;margin-left:12px;border-radius:26px;padding:10px 18px}
+.wcard{border:3px solid var(--blue);border-radius:10px;background:#fff;padding:18px 20px;display:grid;gap:10px;animation:flip .25s ease;background-image:linear-gradient(to bottom,transparent 46px,#EDF0F8 46px,#EDF0F8 48px,transparent 48px)}
+.wcard .top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:17px;color:var(--ink-2)}
+.wcard .big{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.wcard .word{font-family:var(--f-en);font-weight:800;font-size:clamp(40px,7vw,60px);line-height:1.05;color:var(--ink)}
+.wcard .pos{font-family:var(--f-en);font-size:17px;color:var(--ink-3);font-weight:600}
+.wcard .ko{font-size:30px;font-weight:700}
+.wcard .ex{display:flex;align-items:center;gap:10px;background:var(--peach);border:2px dashed var(--peach-b);border-radius:8px;padding:8px 12px}
+.wcard .ex p{margin:0;font-family:var(--f-en);font-weight:600;font-size:19px;line-height:1.4;flex:1}
+.wcard .ex p mark{background:var(--hl-y);color:inherit;border-radius:3px;padding:0 2px}
+.reps{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:19px}
+.rep{width:40px;height:40px;border:2.5px solid var(--ink);border-radius:50%;background:#fff;font-size:18px;display:grid;place-items:center;transition:transform .12s}
+.rep.on{background:var(--coral);border-color:var(--coral);color:#fff}
+.rep:hover{transform:scale(1.08)}
+.dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.dots button{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink-3);background:#fff;padding:0}
+.dots button.on{background:var(--ink);border-color:var(--ink)}
+.dots button.done{background:var(--pink);border-color:var(--pink-b)}
+.side{display:grid;gap:14px;position:sticky;top:12px}
+.mini{border:2.5px solid var(--lav-b);background:var(--lav);border-radius:6px;padding:10px 14px}
+.mini h4{margin:0 0 6px;font-size:20px}
+.mini ol{margin:0;padding-left:20px;font-size:17px;display:grid;gap:2px}
+.mini ul{margin:0;padding:0;list-style:none;display:grid;gap:3px;font-size:16px}
+.mini ul li{display:flex;justify-content:space-between;gap:8px}
+.mini .en{font-size:15px}
+.flash{border:3px solid var(--ink);border-radius:12px;min-height:230px;display:grid;place-items:center;text-align:center;padding:18px;background:#fff;width:100%;transition:transform .12s}
+.flash:hover{transform:translateY(-2px)}
+.flash .word{font-family:var(--f-en);font-weight:800;font-size:clamp(40px,7vw,58px);line-height:1.1}
+.flash .ko{font-size:32px;font-weight:700;color:var(--coral);animation:flip .25s ease}
+.flash .hint{font-family:var(--f-pen);font-size:22px;color:var(--ink-3)}
+.prompt{display:grid;place-items:center;gap:8px;text-align:center;border:3px solid var(--blue);border-radius:10px;background:var(--blue-soft);padding:16px;margin-bottom:14px;min-height:120px}
+.prompt .word{font-family:var(--f-en);font-weight:800;font-size:clamp(36px,6vw,52px);line-height:1.1}
+.prompt .ko{font-size:32px;font-weight:700}
+.prompt .sent{font-family:var(--f-en);font-weight:600;font-size:21px;line-height:1.5}
+.prompt .sent u{text-decoration:none;display:inline-block;min-width:90px;border-bottom:3px solid var(--coral)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.opt{width:100%;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center;text-align:left;border:2.5px solid #E4DADA;background:#fff;border-radius:10px;padding:10px 14px;font-size:22px;line-height:1.35;font-weight:700;transition:border-color .15s,background-color .15s,transform .1s;min-height:64px}
+.opt.enopt{font-family:var(--f-en);font-weight:800;font-size:22px}
+.opt:hover:not([disabled]){border-color:var(--ink);transform:translateY(-2px)}
+.opt[disabled]{cursor:default}
+.opt .k{font-family:var(--f-hand);font-size:17px;color:var(--ink-3);width:28px;height:28px;border:2px solid #D9CFCF;border-radius:50%;display:grid;place-items:center}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .k{border-color:var(--ok);background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong .k{border-color:var(--bad);color:var(--bad)}
+.opt.dim{opacity:.5}
+.spell{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center}
+.spell input{font-family:var(--f-en);font-weight:800;font-size:30px;width:min(360px,100%);text-align:center;border:3px solid var(--ink);border-radius:10px;padding:6px 12px;letter-spacing:.06em;background:#fff;color:var(--ink)}
+.spell input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-soft)}
+.spell input.ok{border-color:var(--ok);background:var(--ok-soft)} .spell input.no{border-color:var(--bad);background:var(--bad-soft)}
+.blanks{font-family:var(--f-en);font-weight:800;font-size:26px;letter-spacing:.25em;color:var(--blue)}
+.fb{margin-top:14px;display:flex;gap:10px;align-items:center;border-radius:10px;padding:10px 14px;animation:pop .25s ease}
+.fb.ok{background:var(--pink-soft);border:2.5px solid var(--pink-b)}
+.fb.no{background:var(--lav);border:2.5px solid var(--lav-b)}
+.fb .chr{width:66px}
+.fb h4{margin:0;font-size:25px;line-height:1.2}
+.fb.ok h4{color:var(--coral)} .fb.no h4{color:#8A4E8C}
+.fb p{margin:2px 0 0;font-size:20px}
+.fb .grow{flex:1}
+.hint2{font-family:var(--f-pen);font-size:22px;color:var(--ink-2);margin:8px 0 0;text-align:right}
+.score{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.score .big{font-size:84px;font-weight:700;line-height:.9}
+.score .big small{font-size:34px;color:var(--ink-3)}
+.bigstars svg{width:40px;height:40px}
+.resrow{display:flex;gap:6px;align-items:flex-end;margin-top:8px}
+.resrow .chr{width:92px}
+.resrow .bubble{flex:1;margin-left:12px;font-size:20px;text-align:left}
+.wl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.wl li{border:2px solid var(--lav-b);background:#fff;border-radius:999px;padding:2px 6px 2px 12px;display:flex;align-items:center;gap:6px;font-size:18px}
+.wl li .spk{width:32px;height:32px;font-size:15px;border-width:2px}
+.momsend{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:16px;padding:10px 14px;border:2.5px solid var(--pink-b);background:var(--pink-soft);border-radius:10px}
+.momsend .chr{width:60px}
+.momsend > div{flex:1 1 180px;display:grid}
+.momsend b{font-size:22px} .momsend span{font-size:17px;color:var(--ink-2)}
+.pvcard{border:3px solid #B7DB8F;background:#FAFDF3;border-radius:10px;padding:14px 18px;display:grid;gap:8px;margin-bottom:12px}
+.pvcard .word{font-family:var(--f-en);font-weight:800;font-size:40px;line-height:1}
+.pvcard .ko{font-size:26px;font-weight:700}
+.pvcard .ex{display:flex;align-items:center;gap:10px}
+.pvcard .ex p{margin:0;flex:1;font-family:var(--f-en);font-weight:600;font-size:19px}
+.pvcard .ex small{display:block;font-family:var(--f-text);font-weight:400;font-size:15px;color:var(--ink-2)}
+.send-back{position:fixed;inset:0;z-index:50;background:rgba(52,42,42,.35);display:grid;place-items:center;padding:16px;animation:pop .15s ease}
+.send{width:min(520px,100%);max-height:calc(100% - 8px);overflow:auto;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:16px 18px 18px}
+.send-top{display:flex;align-items:flex-end;gap:6px;margin-bottom:10px}
+.send-top .chr{width:78px}
+.send-top .bubble{flex:1;margin-left:12px;font-size:22px}
+.send-steps{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:4px;font-size:19px}
+.send-steps li{display:flex;align-items:center;gap:8px}
+.send-steps .circ{width:28px;height:28px;font-size:16px}
+.send textarea{width:100%;font-family:var(--f-text);font-size:14.5px;line-height:1.6;border:2px dashed var(--peach-b);border-radius:8px;padding:10px;background:var(--peach);color:var(--ink);resize:vertical}
+.send-msg{min-height:1.4em;margin:6px 0 0;color:var(--coral);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* printable sheet */
+#printView{position:fixed;inset:0;z-index:60;background:#EEE8E4;overflow:auto;padding:16px}
+.pv-bar{position:sticky;top:0;z-index:2;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:8px;margin-bottom:12px;background:#EEE8E4}
+.paper{width:min(210mm,100%);margin:0 auto 16px;background:#fff;padding:14mm 13mm;box-shadow:0 2px 10px rgba(0,0,0,.12);font-family:var(--f-text);font-size:13.5pt;color:#222}
+.paper h1{font-family:var(--f-hand);font-size:24pt;margin:0;line-height:1.1}
+.paper .ph{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;border-bottom:2.5px solid #342A2A;padding-bottom:6px;margin-bottom:10px;flex-wrap:wrap}
+.paper .ph .meta{font-family:var(--f-hand);font-size:14pt;display:flex;gap:14px;flex-wrap:wrap}
+.paper .ph .meta span{white-space:nowrap}
+.paper h2{font-family:var(--f-hand);font-size:16pt;margin:12px 0 6px;display:flex;gap:8px;align-items:center}
+.paper h2 .c{display:inline-grid;place-items:center;width:24px;height:24px;border:2px solid #342A2A;border-radius:50%;font-size:12pt}
+.paper .grid2{display:grid;grid-template-columns:1fr 1fr;gap:4px 22px}
+.paper .q{display:flex;align-items:baseline;gap:6px;padding:5px 0;border-bottom:1px dotted #CCC;break-inside:avoid}
+.paper .q .n{width:26px;flex:none;color:#888;font-size:11pt}
+.paper .q .w{font-family:var(--f-en);font-weight:800;min-width:110px}
+.paper .q .line{flex:1;border-bottom:1.5px solid #555;min-height:1.2em}
+.paper .q .s{font-family:var(--f-en);font-weight:600;flex:1}
+.paper .box{border:2px dashed #E3A2B5;border-radius:8px;padding:6px 10px;font-family:var(--f-en);font-weight:800;display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:6px}
+.paper .tip{font-family:var(--f-hand);font-size:13pt;color:#777;margin:2px 0 4px}
+.paper .chk{font-family:var(--f-hand);font-size:14pt;margin-top:10px;border:2px solid #CFC3C3;border-radius:8px;padding:6px 10px}
+.paper.key{font-size:12pt}
+.paper.key .q{padding:3px 0}
+.paper .ans{color:#C0392B;font-weight:700;flex:1}
+@media print{
+  @page{size:A4;margin:0}
+  body > *:not(#printView){display:none!important}
+  #printView{position:static;background:#fff;padding:0;overflow:visible}
+  .pv-bar{display:none}
+  .paper{box-shadow:none;margin:0;width:auto;page-break-after:always}
+}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .hero-c{flex-direction:row;justify-content:center;align-items:flex-end}
+  .hero-c .chr{width:80px}
+  .hero-c .bubble{font-size:18px;padding:10px 16px}
+  .hero-c .d1{display:none}
+  .stage{grid-template-columns:minmax(0,1fr)}
+  .side{position:static}
+  .wrow,.wrow.last{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .wlab{grid-column:1/-1;display:block;text-align:left;padding:2px 10px}
+  .wlab small{display:inline;margin-left:6px}
+  .wrow.last .tile:last-child{grid-column:span 2}
+}
+@media (max-width:520px){
+  .opts{grid-template-columns:minmax(0,1fr)}
+  .wrow,.wrow.last{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .paper .grid2{grid-template-columns:1fr}
+  .ask .chr{width:60px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style></head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const W=[["agree", "v.", "동의하다", "I agree with you.", "agree", 1], ["alcohol", "n.", "술", "Kids can't drink alcohol.", "alcohol", 1], ["arrive", "v.", "도착하다", "We arrive at school at nine.", "arrive", 1], ["August", "n.", "8월", "My birthday is in August.", "August", 1], ["boat", "n.", "배, 보트", "The boat is on the lake.", "boat", 1], ["breakfast", "n.", "아침 식사", "I eat breakfast every day.", "breakfast", 1], ["camera", "n.", "카메라", "Mom has a new camera.", "camera", 1], ["capital", "n.", "수도", "Seoul is the capital of Korea.", "capital", 1], ["catch", "v.", "잡다", "Catch the ball!", "Catch", 1], ["duck", "n.", "오리", "The duck can swim.", "duck", 1], ["enjoy", "v.", "즐기다", "I enjoy reading books.", "enjoy", 1], ["invite", "v.", "초대하다", "I invite my friends to my party.", "invite", 1], ["love", "v.", "사랑하다, 아주 좋아하다", "I love my family.", "love", 1], ["month", "n.", "달, 월", "There are 12 months in a year.", "months", 1], ["travel", "v.", "여행하다", "We travel to Japan.", "travel", 1], ["typical", "adj.", "보통의, 전형적인", "It is a typical rainy day.", "typical", 1], ["visit", "v.", "방문하다", "I visit Grandma on Sunday.", "visit", 1], ["weather", "n.", "날씨", "The weather is sunny today.", "weather", 1], ["week", "n.", "주, 일주일", "A week has seven days.", "week", 1], ["wine", "n.", "와인, 포도주", "Wine is made from grapes.", "Wine", 1], ["adventure", "n.", "모험", "We go on an adventure.", "adventure", 2], ["approach", "v.", "다가가다", "The cat approaches the bird.", "approaches", 2], ["carefully", "adv.", "조심스럽게", "Cross the road carefully.", "carefully", 2], ["chemical", "n.", "화학 물질", "Don't touch the chemical.", "chemical", 2], ["create", "v.", "만들어 내다", "I create a new game.", "create", 2], ["evil", "adj.", "사악한, 나쁜", "The evil witch is angry.", "evil", 2], ["experiment", "n.", "실험", "We do a science experiment.", "experiment", 2], ["kill", "v.", "죽이다", "Please don't kill the bugs.", "kill", 2], ["laboratory", "n.", "실험실", "Scientists work in a laboratory.", "laboratory", 2], ["laugh", "n.", "웃음", "I hear a big laugh.", "laugh", 2], ["loud", "adj.", "시끄러운, 소리가 큰", "The music is too loud.", "loud", 2], ["nervous", "adj.", "긴장한, 초조한", "I feel nervous before the test.", "nervous", 2], ["noise", "n.", "소음, 시끄러운 소리", "What is that noise?", "noise", 2], ["project", "n.", "과제, 프로젝트", "We finish our project.", "project", 2], ["scare", "v.", "겁주다, 놀라게 하다", "Don't scare the baby.", "scare", 2], ["secret", "n.", "비밀", "Can you keep a secret?", "secret", 2], ["shout", "v.", "소리치다", "Don't shout in the library.", "shout", 2], ["smell", "v.", "냄새가 나다, 냄새 맡다", "The flowers smell good.", "smell", 2], ["terrible", "adj.", "끔찍한, 아주 나쁜", "I had a terrible dream.", "terrible", 2], ["worse", "adj.", "더 나쁜", "My cold is worse today.", "worse", 2], ["alien", "n.", "외계인", "The alien came from space.", "alien", 3], ["among", "prep.", "~사이에, ~중에", "The cat hides among the boxes.", "among", 3], ["chart", "n.", "도표, 차트", "Look at the chart.", "chart", 3], ["cloud", "n.", "구름", "There is a white cloud.", "cloud", 3], ["describe", "v.", "묘사하다, 설명하다", "Describe your best friend.", "Describe", 3], ["ever", "adv.", "한 번이라도, 언제든", "Have you ever seen snow?", "ever", 3], ["fail", "v.", "실패하다, 떨어지다", "Don't be afraid to fail.", "fail", 3], ["grade", "n.", "학년, 성적", "I am in the second grade.", "grade", 3], ["instead", "adv.", "대신에", "Drink water instead.", "instead", 3], ["library", "n.", "도서관", "I borrow books from the library.", "library", 3], ["photograph", "n.", "사진", "This is a photograph of my dog.", "photograph", 3], ["planet", "n.", "행성", "Earth is a planet.", "planet", 3], ["report", "n.", "보고서", "I write a report about bees.", "report", 3], ["several", "adj.", "몇몇의, 여러", "I have several pencils.", "several", 3], ["shape", "n.", "모양", "A ball has a round shape.", "shape", 3], ["solve", "v.", "풀다, 해결하다", "I can solve this puzzle.", "solve", 3], ["suddenly", "adv.", "갑자기", "Suddenly, it started to rain.", "Suddenly", 3], ["suppose", "v.", "생각하다, 추측하다", "I suppose you are right.", "suppose", 3], ["understand", "v.", "이해하다", "I understand the story.", "understand", 3], ["view", "v.", "보다, 바라보다", "We view the stars at night.", "view", 3], ["appropriate", "adj.", "알맞은, 적절한", "Wear appropriate shoes for running.", "appropriate", 4], ["avoid", "v.", "피하다", "Avoid the busy road.", "Avoid", 4], ["behave", "v.", "행동하다, 바르게 굴다", "Please behave in class.", "behave", 4], ["calm", "adj.", "차분한, 침착한", "Stay calm and breathe.", "calm", 4], ["concern", "n.", "걱정, 관심사", "Mom's concern is my health.", "concern", 4], ["content", "adj.", "만족하는", "The cat is content in the sun.", "content", 4], ["expect", "v.", "기대하다, 예상하다", "I expect a letter today.", "expect", 4], ["frequently", "adv.", "자주", "We frequently go to the park.", "frequently", 4], ["habit", "n.", "습관", "Reading is a good habit.", "habit", 4], ["instruct", "v.", "가르치다, 지시하다", "The coach instructs the team.", "instructs", 4], ["issue", "n.", "문제, 쟁점", "Trash is a big issue.", "issue", 4], ["none", "pron.", "아무도(하나도) ~않다", "None of the cookies are left.", "None", 4], ["patient", "adj.", "참을성 있는", "Be patient and wait.", "patient", 4], ["positive", "adj.", "긍정적인", "Think positive!", "positive", 4], ["punish", "v.", "벌주다", "Don't punish the puppy.", "punish", 4], ["represent", "v.", "나타내다, 대표하다", "The blue line represents the river.", "represents", 4], ["shake", "v.", "흔들다", "Shake the bottle.", "Shake", 4], ["spread", "v.", "펴 바르다, 퍼뜨리다", "Spread the butter on the bread.", "Spread", 4], ["stroll", "v.", "거닐다, 산책하다", "We stroll in the park.", "stroll", 4], ["village", "n.", "마을", "Grandpa lives in a small village.", "village", 4], ["active", "adj.", "활동적인", "My puppy is very active.", "active", 5], ["adult", "n.", "어른", "Ask an adult for help.", "adult", 5], ["age", "n.", "나이", "What is your age?", "age", 5], ["bad", "adj.", "나쁜", "Candy is bad for your teeth.", "bad", 5], ["balance", "n.", "균형", "Keep your balance on the bike.", "balance", 5], ["bike", "n.", "자전거", "I ride my bike.", "bike", 5], ["choose", "v.", "고르다, 선택하다", "Choose a book you like.", "Choose", 5], ["doctor", "n.", "의사", "The doctor helps sick people.", "doctor", 5], ["during", "prep.", "~동안", "Don't talk during the movie.", "during", 5], ["football", "n.", "축구", "We play football after school.", "football", 5], ["fun", "adj.", "재미있는", "This game is fun!", "fun", 5], ["game", "n.", "게임, 경기", "Let's play a game.", "game", 5], ["heart", "n.", "심장, 마음", "My heart beats fast.", "heart", 5], ["golf", "n.", "골프", "Dad plays golf.", "golf", 5], ["increase", "v.", "늘다, 늘리다", "The number of cars increases.", "increases", 5], ["life", "n.", "삶, 생명", "I have a happy life.", "life", 5], ["kilometer", "n.", "킬로미터", "The park is one kilometer away.", "kilometer", 5], ["often", "adv.", "자주", "I often read before bed.", "often", 5], ["plenty", "pron.", "많음, 충분함", "We have plenty of time.", "plenty", 5], ["weight", "n.", "무게, 체중", "What is the weight of this box?", "weight", 5], ["apart", "adj.", "떨어져 있는", "The two houses are far apart.", "apart", 6], ["attribute", "n.", "특성, 자질", "Kindness is a good attribute.", "attribute", 6], ["bilingual", "adj.", "두 언어를 하는", "She is bilingual in Korean and English.", "bilingual", 6], ["completely", "adv.", "완전히", "I completely forgot!", "completely", 6], ["dash", "v.", "급히 달려가다", "I dash to the bus.", "dash", 6], ["disgust", "n.", "역겨움, 혐오감", "He looked at the bug with disgust.", "disgust", 6], ["fashionable", "adj.", "유행하는, 멋진", "Her hat is fashionable.", "fashionable", 6], ["foreign", "adj.", "외국의", "I want to learn a foreign language.", "foreign", 6], ["gulf", "n.", "만(바다가 육지로 들어간 곳)", "Boats sail in the gulf.", "gulf", 6], ["mirror", "n.", "거울", "I look in the mirror.", "mirror", 6], ["natural", "adj.", "자연의, 자연스러운", "I like natural food.", "natural", 6], ["nowadays", "adv.", "요즘에는", "Nowadays, many kids have phones.", "Nowadays", 6], ["participant", "n.", "참가자", "Every participant gets a medal.", "participant", 6], ["ritual", "n.", "의식, 늘 하는 일", "Reading at night is my ritual.", "ritual", 6], ["spoken", "adj.", "말로 하는, 구어의", "Spoken English is fun.", "Spoken", 6], ["sport", "n.", "운동, 스포츠", "Soccer is my favorite sport.", "sport", 6], ["surprised", "adj.", "놀란", "I was surprised by the gift.", "surprised", 6], ["tense", "adj.", "긴장한", "I feel tense before my speech.", "tense", 6], ["totally", "adv.", "완전히, 전적으로", "I totally agree.", "totally", 6], ["vague", "adj.", "희미한, 모호한", "I have a vague memory of it.", "vague", 6], ["allow", "v.", "허락하다", "Mom allows me to play.", "allows", 7], ["announce", "v.", "발표하다, 알리다", "The teacher announces the winner.", "announces", 7], ["beside", "prep.", "~옆에", "Sit beside me.", "beside", 7], ["challenge", "n.", "도전", "This puzzle is a challenge.", "challenge", 7], ["claim", "v.", "주장하다", "He claims he saw a ghost.", "claims", 7], ["condition", "n.", "상태, 조건", "The car is in good condition.", "condition", 7], ["contribute", "v.", "기여하다, 보태다", "Everyone contributes to the class party.", "contributes", 7], ["difference", "n.", "차이, 다른 점", "Find the difference.", "difference", 7], ["divide", "v.", "나누다", "Divide the cake into four.", "Divide", 7], ["expert", "n.", "전문가", "He is a dinosaur expert.", "expert", 7], ["famous", "adj.", "유명한", "She is a famous singer.", "famous", 7], ["force", "n.", "힘", "The wind has great force.", "force", 7], ["harm", "n.", "해, 피해", "Too much sun can do harm.", "harm", 7], ["lay", "v.", "놓다, (알을) 낳다", "The hen lays an egg.", "lays", 7], ["peace", "n.", "평화", "We want peace.", "peace", 7], ["prince", "n.", "왕자", "The prince lives in a castle.", "prince", 7], ["protect", "v.", "보호하다", "A helmet protects your head.", "protects", 7], ["sense", "v.", "느끼다, 감지하다", "Dogs can sense danger.", "sense", 7], ["sudden", "adj.", "갑작스러운", "There was a sudden noise.", "sudden", 7], ["therefore", "adv.", "그러므로", "It is raining. Therefore, we stay home.", "Therefore", 7], ["accept", "v.", "받아들이다", "I accept your gift.", "accept", 8], ["arrange", "v.", "정리하다, 배열하다", "Arrange the books on the shelf.", "Arrange", 8], ["attend", "v.", "참석하다, 다니다", "I attend school every day.", "attend", 8], ["chase", "v.", "뒤쫓다", "The dog chases the cat.", "chases", 8], ["contrast", "n.", "대조, 차이", "Black and white are a strong contrast.", "contrast", 8], ["encourage", "v.", "격려하다, 용기를 주다", "My mom encourages me.", "encourages", 8], ["familiar", "adj.", "익숙한, 친숙한", "This song is familiar.", "familiar", 8], ["grab", "v.", "붙잡다, 움켜쥐다", "Grab my hand!", "Grab", 8], ["hang", "v.", "걸다, 매달다", "Hang your coat here.", "Hang", 8], ["huge", "adj.", "거대한, 아주 큰", "An elephant is huge.", "huge", 8], ["necessary", "adj.", "필요한", "Water is necessary for life.", "necessary", 8], ["pattern", "n.", "무늬, 패턴", "I like the star pattern.", "pattern", 8], ["propose", "v.", "제안하다", "I propose a new game.", "propose", 8], ["purpose", "n.", "목적", "What is the purpose of this trip?", "purpose", 8], ["release", "v.", "풀어 주다, 놓아주다", "We release the fish into the river.", "release", 8], ["require", "v.", "필요로 하다", "Plants require sunlight.", "require", 8], ["satisfied", "adj.", "만족한", "I am satisfied with my drawing.", "satisfied", 8], ["single", "adj.", "단 하나의", "Not a single cookie is left.", "single", 8], ["tear", "v.", "찢다", "Don't tear the paper.", "tear", 8], ["theory", "n.", "이론", "Scientists test their theory.", "theory", 8], ["animal", "n.", "동물", "A tiger is a wild animal.", "animal", 9], ["bus", "n.", "버스", "I take the bus to school.", "bus", 9], ["cat", "n.", "고양이", "The cat is sleeping.", "cat", 9], ["command", "n.", "명령", "The dog follows my command.", "command", 9], ["depend", "v.", "의지하다, ~에 달려 있다", "Babies depend on their parents.", "depend", 9], ["dog", "n.", "개", "My dog likes to run.", "dog", 9], ["door", "n.", "문", "Please close the door.", "door", 9], ["friend", "n.", "친구", "She is my best friend.", "friend", 9], ["hear", "v.", "듣다, 들리다", "I hear a bird.", "hear", 9], ["help", "v.", "돕다", "Can you help me?", "help", 9], ["horse", "n.", "말(동물)", "The horse runs fast.", "horse", 9], ["hospital", "n.", "병원", "Doctors work in a hospital.", "hospital", 9], ["leg", "n.", "다리", "A spider has eight legs.", "legs", 9], ["medical", "adj.", "의학의, 의료의", "He needs medical help.", "medical", 9], ["open", "v.", "열다", "Open your book.", "Open", 9], ["pull", "v.", "당기다", "Pull the door.", "Pull", 9], ["rabbit", "n.", "토끼", "The rabbit has long ears.", "rabbit", 9], ["school", "n.", "학교", "I go to school.", "school", 9], ["see", "v.", "보다", "I see a rainbow.", "see", 9], ["service", "n.", "서비스, 봉사", "The service here is great.", "service", 9], ["benefit", "n.", "이익, 좋은 점", "Exercise has many benefits.", "benefits", 10], ["certain", "adj.", "확실한, 확신하는", "I am certain it will rain.", "certain", 10], ["chance", "n.", "기회, 가능성", "Give me one more chance.", "chance", 10], ["effect", "n.", "효과, 영향", "The medicine had a good effect.", "effect", 10], ["essential", "adj.", "꼭 필요한, 필수적인", "Sleep is essential for kids.", "essential", 10], ["far", "adj.", "먼", "The store is not far.", "far", 10], ["focus", "v.", "집중하다", "Focus on your homework.", "Focus", 10], ["function", "n.", "기능", "What is the function of this button?", "function", 10], ["grass", "n.", "풀, 잔디", "The grass is green.", "grass", 10], ["guard", "v.", "지키다", "The dog guards the house.", "guards", 10], ["image", "n.", "그림, 이미지", "Look at the image on the screen.", "image", 10], ["immediate", "adj.", "즉각적인", "I need an immediate answer.", "immediate", 10], ["primary", "adj.", "주된, 초등의", "I go to a primary school.", "primary", 10], ["proud", "adj.", "자랑스러운", "I am proud of you.", "proud", 10], ["remain", "v.", "남다, 계속 ~이다", "Please remain in your seat.", "remain", 10], ["rest", "v.", "쉬다", "Let's rest for a minute.", "rest", 10], ["separate", "adj.", "따로 떨어진, 별개의", "We sleep in separate rooms.", "separate", 10], ["site", "n.", "장소, 현장", "This is a camping site.", "site", 10], ["tail", "n.", "꼬리", "The dog wags its tail.", "tail", 10], ["trouble", "n.", "곤란, 문제", "I am in trouble!", "trouble", 10]];
+const PV=[["Wake up", "깨다, 일어나다", "Wake up, you're late.", "일어나, 늦었어."], ["Get up", "(잠자리에서) 일어나다", "I usually get up at 7 AM.", "저는 보통 아침 7시에 일어나요."], ["Look for", "찾다", "What are you looking for?", "뭐 찾아요?"], ["Get ready", "준비하다", "Get ready to go, we're running late.", "갈 준비해, 늦었어."], ["Sit down", "앉다", "Please find your seat and sit down.", "자기 자리를 찾아 앉아 주세요."], ["Line up", "줄을 서다", "You need to line up to buy tickets.", "표를 사려면 줄을 서야 해요."], ["Give up", "포기하다", "Don't give up, we're almost there.", "포기하지 마, 거의 다 왔어."], ["Cheer up", "기운을 내다", "Cheer up! Everything will be okay.", "힘내! 다 잘 될 거야."]];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const range = (a, n) => Array.from({ length: n }, (_, i) => a + i);
+function rng(seed){ let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+let R = Math.random;
+const shuffle = (a, r = R) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const w = i => ({ i, w: W[i][0], p: W[i][1], k: W[i][2], x: W[i][3], f: W[i][4], u: W[i][5] });
+
+/* ---------- 30일 계획 ---------- */
+const PLAN = [];
+for (let wk = 0; wk < 4; wk++){
+  for (let d = 0; d < 5; d++){ const li = wk * 5 + d; PLAN.push({ n: wk * 7 + d + 1, t: 'learn', wk: wk + 1, li, ws: range(li * 10, 10) }); }
+  PLAN.push({ n: wk * 7 + 6, t: 'week', wk: wk + 1, ws: range(wk * 50, 50) });
+  PLAN.push({ n: wk * 7 + 7, t: 'rest', wk: wk + 1, pv: [wk * 2, wk * 2 + 1] });
+}
+PLAN.push({ n: 29, t: 'review', wk: 5 }, { n: 30, t: 'final', wk: 5, ws: range(0, 200) });
+const TNAME = { learn: '배우기', week: '주간 시험', rest: '쉬는 날', review: '총복습', final: '최종 시험' };
+function dayLabel(d){
+  if (d.t === 'learn'){ const a = W[d.ws[0]], b = W[d.ws[9]]; const half = d.ws[0] % 20 === 0 ? '앞' : '뒤'; return { ko: `Unit ${a[5]} ${half} 10개`, en: `${a[0]} ~ ${b[0]}` }; }
+  if (d.t === 'week') return { ko: `${d.wk}주 단어 50개`, en: `Unit ${W[d.ws[0]][5]}~${W[d.ws[49]][5]}` };
+  if (d.t === 'rest') return { ko: '오답 복습 + 보너스', en: PV[d.pv[0]][0] + ' · ' + PV[d.pv[1]][0] };
+  if (d.t === 'review') return { ko: '오답노트 총정리', en: '200 words' };
+  return { ko: '200단어 최종 시험', en: 'Final test' };
+}
+const learnedUpTo = n => PLAN.filter(d => d.t === 'learn' && d.n <= n).flatMap(d => d.ws);
+
+/* ---------- 저장 ---------- */
+const KEY = 'ddm-eng30-v1';
+let store = { kid: '지호', days: {}, wrong: {}, log: [] };
+try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) store = Object.assign(store, s); } catch (e) {}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+const kidName = () => (store.kid || '').trim();
+const hasBatchim = s => { const c = s.charCodeAt(s.length - 1); return c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 !== 0; };
+const wrongList = (pool) => Object.keys(store.wrong).map(Number).filter(i => store.wrong[i] > 0 && (!pool || pool.includes(i))).sort((a, b) => store.wrong[b] - store.wrong[a]);
+
+/* ---------- 소리 ---------- */
+let VOICE = null;
+function pickVoice(){ try { const vs = speechSynthesis.getVoices(); VOICE = vs.find(v => /en-US/i.test(v.lang) && /Samantha|Google US|Aria|Jenny|Ava/i.test(v.name)) || vs.find(v => /en-US/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null; } catch (e) {} }
+try { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; } catch (e) {}
+function say(t, rate = .82){ try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = rate; if (VOICE) u.voice = VOICE; speechSynthesis.speak(u); } catch (e) {} }
+const spk = (t, cls = '') => `<button class="spk ${cls}" data-say="${esc(t)}" aria-label="소리 듣기: ${esc(t)}">🔊</button>`;
+document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b){ e.stopPropagation(); say(b.dataset.say); } });
+
+/* ---------- 캐릭터 (글분석 학습지와 같은 그림체) ---------- */
+const INK = '#342A2A';
+const SW = 'stroke="' + INK + '" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"';
+function eyes(m, lx, rx, y){
+  if (m === 'oops') return `<path d="M${lx-5} ${y-4} l7 4 l-7 4 M${rx+5} ${y-4} l-7 4 l7 4" fill="none" ${SW}/>`;
+  if (m === 'cheer') return `<path d="M${lx-5} ${y+2} q5 -8 10 0 M${rx-5} ${y+2} q5 -8 10 0" fill="none" ${SW}/>`;
+  const ry = m === 'wow' ? 8 : 6.5, rxx = m === 'wow' ? 6 : 5, dy = m === 'think' ? -2 : 0;
+  return [lx, rx].map(x => `<ellipse cx="${x}" cy="${y + dy}" rx="${rxx}" ry="${ry}" fill="${INK}"/><circle cx="${x + 1.8}" cy="${y + dy - 2.8}" r="2" fill="#fff"/>`).join('');
+}
+function mouth(m, cx, y){
+  if (m === 'wow') return `<ellipse cx="${cx}" cy="${y + 2}" rx="5" ry="6" fill="#E9707F" ${SW}/>`;
+  if (m === 'oops') return `<path d="M${cx-9} ${y+2} q3 -4 6 0 q3 4 6 0 q3 -4 6 0" fill="none" ${SW}/>`;
+  if (m === 'think') return `<path d="M${cx-5} ${y+2} h9" fill="none" ${SW}/>`;
+  if (m === 'cheer') return `<path d="M${cx-8} ${y-1} q8 13 16 0 z" fill="#E9707F" ${SW}/>`;
+  return `<path d="M${cx-7} ${y} q7 8 14 0" fill="none" ${SW}/>`;
+}
+function extras(m){
+  if (m === 'wow' || m === 'cheer') return `<path d="M104 22 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3z" fill="#FFD66B" ${SW}/><path d="M14 36 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2z" fill="#F5A3B7" stroke="${INK}" stroke-width="2"/>`;
+  if (m === 'oops') return `<path d="M100 40 q6 9 0 13 q-6 -4 0 -13z" fill="#9CC8F2" ${SW}/>`;
+  if (m === 'think') return `<text x="98" y="30" font-family="Gaegu,sans-serif" font-weight="700" font-size="30" fill="${INK}">?</text>`;
+  return '';
+}
+function songi(m = 'happy'){
+  const petals = [0, 60, 120, 180, 240, 300].map(a => { const r = (a - 90) * Math.PI / 180; return `<circle cx="${(60 + 33 * Math.cos(r)).toFixed(1)}" cy="${(62 + 33 * Math.sin(r)).toFixed(1)}" r="19" fill="#FFC6D4" ${SW}/>`; }).join('');
+  const arms = m === 'cheer' ? `<path d="M26 92 q-10 -14 -6 -26" fill="none" ${SW}/><circle cx="20" cy="64" r="6" fill="#FFF3EA" ${SW}/><path d="M94 92 q10 -14 6 -26" fill="none" ${SW}/><circle cx="100" cy="64" r="6" fill="#FFF3EA" ${SW}/>` : '';
+  return `<svg viewBox="0 0 120 124" aria-hidden="true">${arms}
+    <path d="M38 112 q22 14 44 0 l-4 -14 h-36z" fill="#8FB4F0" ${SW}/>${petals}
+    <circle cx="60" cy="64" r="31" fill="#FFF3EA" ${SW}/>
+    <path d="M44 40 q16 -10 32 0 q-6 8 -16 6 q-10 3 -16 -6z" fill="#FFC6D4" ${SW}/>
+    <path d="M60 22 q2 -10 10 -12 q-2 9 -10 12z" fill="#A6D98A" ${SW}/>
+    ${eyes(m, 48, 72, 64)}
+    <ellipse cx="40" cy="76" rx="6" ry="3.6" fill="#F7A6B8" opacity=".8"/><ellipse cx="80" cy="76" rx="6" ry="3.6" fill="#F7A6B8" opacity=".8"/>
+    ${mouth(m, 60, 77)}${extras(m)}</svg>`;
+}
+function mongi(m = 'happy'){
+  const wing = m === 'cheer' ? `<path d="M26 70 q-16 -10 -12 -26 q12 6 16 20z" fill="#FFE07F" ${SW}/><path d="M94 70 q16 -10 12 -26 q-12 6 -16 20z" fill="#FFE07F" ${SW}/>`
+    : `<path d="M28 74 q-12 4 -10 16 q10 -2 14 -10z" fill="#FFE07F" ${SW}/><path d="M92 74 q12 4 10 16 q-10 -2 -14 -10z" fill="#FFE07F" ${SW}/>`;
+  const pencil = m === 'think' || m === 'happy' ? `<g transform="rotate(28 100 86)"><rect x="94" y="62" width="11" height="36" rx="2" fill="#7FB6F0" ${SW}/><path d="M94 98 l5.5 11 l5.5 -11z" fill="#FFE3C4" ${SW}/><rect x="94" y="57" width="11" height="7" rx="2" fill="#F5A3B7" ${SW}/></g>` : '';
+  return `<svg viewBox="0 0 120 124" aria-hidden="true">
+    <path d="M48 112 v6 M44 118 h8 M72 112 v6 M68 118 h8" fill="none" ${SW}/>${wing}
+    <ellipse cx="60" cy="74" rx="36" ry="38" fill="#FFE590" ${SW}/>
+    <path d="M54 37 q-4 -12 4 -16 q2 8 2 15 M62 36 q6 -11 14 -8 q-6 5 -10 10" fill="#FFE590" ${SW}/>
+    ${eyes(m, 47, 73, 68)}
+    <path d="M54 80 l6 7 l6 -7z" fill="#F6A13D" ${SW}/>
+    <ellipse cx="38" cy="84" rx="6" ry="3.5" fill="#F7A6B8" opacity=".8"/><ellipse cx="82" cy="84" rx="6" ry="3.5" fill="#F7A6B8" opacity=".8"/>
+    ${m === 'wow' || m === 'oops' || m === 'cheer' ? mouth(m, 60, 92) : ''}${pencil}${extras(m)}</svg>`;
+}
+function bookie(m = 'happy'){
+  return `<svg viewBox="0 0 120 124" aria-hidden="true">
+    <path d="M44 106 l-4 12 M76 106 l4 12" fill="none" ${SW}/>
+    <path d="M60 32 q-24 -12 -48 -4 v72 q24 -8 48 4z" fill="#E5D4F6" ${SW}/>
+    <path d="M60 32 q24 -12 48 -4 v72 q-24 -8 -48 4z" fill="#F3E9FC" ${SW}/>
+    <path d="M22 44 q14 -4 28 2 M22 56 q14 -4 28 2 M70 46 q14 -6 28 -2" fill="none" stroke="#B9A3D6" stroke-width="2" stroke-linecap="round"/>
+    ${eyes(m, 76, 94, 66)}
+    <ellipse cx="72" cy="78" rx="5" ry="3" fill="#F7A6B8" opacity=".8"/><ellipse cx="100" cy="78" rx="5" ry="3" fill="#F7A6B8" opacity=".8"/>
+    ${mouth(m, 85, 78)}${extras(m)}</svg>`;
+}
+const CHAR = { songi, mongi, bookie };
+const ch = (who, mood, cls = '') => `<span class="chr ${cls}">${CHAR[who](mood)}</span>`;
+const STAR = on => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.6 6.6 19.5l1.1-6.1L3.2 9.2l6.1-.8z" fill="${on ? '#F5B73C' : '#fff'}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+const starsHtml = (n, cls = 'stars') => `<span class="${cls}" aria-label="별 ${n}개">${[0, 1, 2].map(i => STAR(i < n)).join('')}</span>`;
+const YAY = ['딩동댕~!', '정답이야!', '우와, 맞았어!', '최고야!', 'Great job!', 'Perfect!'];
+const OOPS = ['앗, 아쉽다!', '괜찮아, 다시 보자~', '오답노트에 쏙!'];
+
+/* ---------- 문제 만들기 ---------- */
+function distract(i, pool, field, r){
+  const seen = new Set([W[i][field]]); const out = [];
+  for (const j of shuffle(pool, r)){ if (j === i || seen.has(W[j][field])) continue; seen.add(W[j][field]); out.push(j); if (out.length === 3) break; }
+  if (out.length < 3) for (const j of shuffle(range(0, 200), r)){ if (j === i || seen.has(W[j][field])) continue; seen.add(W[j][field]); out.push(j); if (out.length === 3) break; }
+  return out;
+}
+function mkQ(kind, i, pool, r = R){
+  const q = { kind, i };
+  if (kind === 'spell') return q;
+  const field = kind === 'mean' ? 2 : kind === 'cloze' ? 4 : 0;
+  q.opts = shuffle([i, ...distract(i, pool, field, r)], r).map(j => ({ t: W[j][field], c: j === i }));
+  return q;
+}
+const canSpell = i => W[i][0].length <= 7 && !/[A-Z]/.test(W[i][0].slice(1));
+function reviewFor(d, n = 5){
+  const before = PLAN.filter(x => x.t === 'learn' && x.li < d.li);
+  const pool = before.flatMap(x => x.ws);
+  const pick = [];
+  for (const i of wrongList(pool)){ if (pick.length >= n) break; pick.push(i); }
+  for (const back of [1, 2, 4, 7, 3, 5, 6]){
+    const day = before.find(x => x.li === d.li - back); if (!day) continue;
+    for (const i of shuffle(day.ws)){ if (pick.length >= n) break; if (!pick.includes(i)) { pick.push(i); break; } }
+  }
+  for (const i of shuffle(pool)){ if (pick.length >= n) break; if (!pick.includes(i)) pick.push(i); }
+  return pick.slice(0, n);
+}
+function reviewPool29(){ const all = learnedUpTo(28); const wr = wrongList(all); return wr.concat(shuffle(all.filter(i => !wr.includes(i)))).slice(0, 20); }
+function buildQs(d){
+  const qs = [];
+  if (d.t === 'learn'){
+    const order = shuffle(d.ws);
+    order.forEach((i, k) => { const t = ['mean', 'listen', 'eng', 'spell', 'cloze'][k % 5]; qs.push(mkQ(t === 'spell' && !canSpell(i) ? 'eng' : t, i, d.ws)); });
+    reviewFor(d).forEach(i => qs.push(mkQ('mean', i, learnedUpTo(d.n))));
+    return qs;
+  }
+  if (d.t === 'rest'){
+    const pool = learnedUpTo(d.n); const wr = wrongList(pool).slice(0, 10);
+    const set = wr.concat(shuffle(pool.filter(i => !wr.includes(i)))).slice(0, 10);
+    return shuffle(set).map((i, k) => mkQ(['mean', 'listen', 'eng'][k % 3], i, pool));
+  }
+  const pool = d.t === 'review' ? learnedUpTo(28) : d.ws;
+  const set = d.t === 'review' ? reviewPool29() : shuffle(pool).slice(0, d.t === 'final' ? 30 : 20);
+  return shuffle(set).map((i, k) => { let t = ['mean', 'eng', 'listen', 'cloze', 'spell'][k % 5]; if (t === 'spell' && !canSpell(i)) t = 'mean'; return mkQ(t, i, pool); });
+}
+
+/* ---------- 상태 ---------- */
+let S = { view: 'home' };
+function go(view, extra = {}){ try { speechSynthesis.cancel(); } catch (e) {} S = Object.assign({ view }, extra); render(); window.scrollTo({ top: 0 }); }
+function render(){ if (S.view === 'home') renderHome(); else renderDay(); }
+function nextDay(){ const d = PLAN.find(x => !store.days[x.n]); return d ? d.n : null; }
+
+/* ---------- 홈 ---------- */
+function tile(d){
+  const r = store.days[d.n], lb = dayLabel(d), isNext = nextDay() === d.n;
+  return `<button class="tile ${d.t}${isNext ? ' next' : ''}" data-n="${d.n}" aria-label="Day ${d.n} ${TNAME[d.t]}${r ? `, ${r.best}/${r.total}점` : ''}">
+    ${isNext ? '<span class="nx">오늘은 여기!</span>' : ''}
+    ${r && r.stars === 3 ? '<span class="stamp">참<br>잘했어요</span>' : ''}
+    <span class="dn tnum">${d.n} <small>일차</small></span>
+    <span class="dl"><span class="tag t-${d.t}">${TNAME[d.t]}</span><br>${esc(lb.ko)}<span class="en">${esc(lb.en)}</span></span>
+    <span class="st">${r ? `${starsHtml(r.stars)}<span class="tnum">${r.best}/${r.total}</span>` : '<span></span><span>→</span>'}</span>
+  </button>`;
+}
+function renderHome(){
+  const done = PLAN.filter(d => store.days[d.n]).length;
+  const learned = PLAN.filter(d => d.t === 'learn' && store.days[d.n]).length * 10;
+  const starsTotal = Object.values(store.days).reduce((a, r) => a + (r.stars || 0), 0);
+  const wr = wrongList().length;
+  const nm = kidName(), call = nm ? `${nm}${hasBatchim(nm) ? '아' : '야'}, ` : '';
+  const nx = nextDay();
+  const greet = done === 0 ? `${call}안녕! 나는 송이야.<br>하루 10단어, 30일이면<br><b>200단어</b>가 내 거야!` : nx ? `${call}벌써 ${done}일째 했어!<br>오늘은 <b>${nx}일차</b> 할 차례야~` : `${call}30일을 다 해냈어!<br>정말 멋져! 🎉`;
+  const today = store.log.filter(r => dayKey(r.t) === dayKey(Date.now()));
+  const weeks = [1, 2, 3, 4].map(wk => `<div class="wrow"><div class="wlab">${wk}주<small>${wk === 1 ? 'Unit 1~3' : wk === 2 ? 'Unit 3~5' : wk === 3 ? 'Unit 6~8' : 'Unit 8~10'}</small></div>${PLAN.filter(d => d.wk === wk).map(tile).join('')}</div>`).join('')
+    + `<div class="wrow last"><div class="wlab">마무리<small>200단어</small></div>${PLAN.filter(d => d.wk === 5).map(tile).join('')}<div class="tile" style="border-style:dashed;cursor:default;display:flex;align-items:center;gap:10px;transform:none">${ch('mongi', 'cheer', 'bob')}<span style="font-size:18px">30일을 끝내면<br><b>200단어 마스터!</b><br><span style="color:var(--ink-2);font-size:15px">다음 달엔 Unit 11부터 이어서 해요</span></span></div></div>`;
+  $('#app').innerHTML = `
+  <header class="hero">
+    <div>
+      <p class="kicker">4000 Essential English Words 1 · Unit 1~10</p>
+      <h1 class="brand">달달맘의 <span class="red hl">영어단어 30일</span></h1>
+      <p class="sub">듣고 → 따라 말하고 → <span class="hl-y">뒤집어 보고</span> → <span class="hl-g">시험</span>까지! 하루 15분</p>
+    </div>
+    <div class="hero-c">
+      <div class="bubble b">${greet}</div>
+      <span class="doodle d1">You can do it!</span>
+      <span class="pair">${ch('bookie', 'happy', 'bob')}${ch('songi', 'cheer')}</span>
+    </div>
+  </header>
+  <div class="panel">
+    <div class="statbox">
+      <div><b class="tnum">${done}<small style="font-size:22px;color:var(--ink-3)">/30</small></b><span>끝낸 날</span></div>
+      <div><b class="tnum">${learned}</b><span>배운 단어</span></div>
+      <div><b class="tnum">${starsTotal}</b><span>모은 별 ★</span></div>
+      <div><b class="tnum">${wr}</b><span>오답노트</span></div>
+      <div class="who"><label for="kidName">이름</label><input id="kidName" maxlength="10" value="${esc(nm)}" placeholder="이름 쓰기" autocomplete="off"></div>
+    </div>
+    <div class="prog">
+      <h3>30일 여행 지도</h3>
+      <div class="pbar" aria-hidden="true"><i style="transform:scaleX(${done / 30})"></i></div>
+      <p>${nx ? `다음: <b>${nx}일차 · ${TNAME[PLAN[nx - 1].t]}</b>` : '모두 완료! 최종 시험 결과를 엄마께 보내 봐요.'}</p>
+      <div>${nx ? `<button class="btn pri" id="goNext">${nx}일차 시작하기 →</button>` : ''}</div>
+    </div>
+  </div>
+  <div class="today${today.length ? '' : ' none'}">
+    ${today.length ? `<span>오늘 <b class="tnum">${today.length}</b>번 공부했어! (${today.reduce((a, r) => a + r.score, 0)}/${today.reduce((a, r) => a + r.total, 0)}점)</span><button class="btn pri" id="todayMom">💌 오늘 공부 엄마에게 보내기</button>` : `<span>오늘 공부를 마치면 여기서 한꺼번에 엄마에게 보낼 수 있어요.</span>`}
+  </div>
+  <div class="secth"><h2><span class="circ">✿</span> 30일 계획표</h2>
+    <div class="legend"><span class="tag t-learn">배우기 10단어</span><span class="tag t-week">주간 시험</span><span class="tag t-rest">쉬는 날·보너스</span><span class="tag t-review">총복습</span><span class="tag t-final">최종 시험</span></div></div>
+  <div class="weeks">${weeks}</div>
+  <div class="secth"><h2><span class="circ">♥</span> 하루 15분 공부법</h2></div>
+  <ol class="method">
+    <li><b><span class="circ">1</span>듣고 따라 말하기</b><p>🔊를 눌러 원어민 발음을 듣고, 단어 3번 + 예문 1번 소리 내어 따라 해요. 눈보다 입과 귀로 먼저 익혀야 말할 때 자신감이 생겨요.</p></li>
+    <li><b><span class="circ">2</span>뒤집기 카드</b><p>영어만 보고 뜻을 떠올린 뒤 뒤집어 확인해요. 헷갈린 카드는 뒤로 다시 돌아와요. ‘생각해 내기’가 기억을 오래 남겨요.</p></li>
+    <li><b><span class="circ">3</span>오늘의 시험</b><p>오늘 10단어(뜻·듣기·철자·문장) + 지난 단어 복습 5개. 1일·2일·4일·7일 전 단어가 다시 나와서 잊을 만할 때 또 만나요.</p></li>
+    <li><b><span class="circ">4</span>오답노트</b><p>틀린 단어는 자동으로 오답노트에! 맞힐 때까지 복습·쉬는 날·29일차에 계속 다시 나와요.</p></li>
+    <li><b><span class="circ">5</span>종이 시험지</b><p>매일 ‘시험지 인쇄’로 A4 시험지와 답지를 뽑을 수 있어요. 손으로 써 보면 철자가 더 오래 남아요.</p></li>
+    <li><b><span class="circ">6</span>엄마에게 보내기</b><p>끝나면 점수·틀린 단어를 엄마께 보내요. 엄마는 틀린 단어로 저녁에 ‘말로 퀴즈’ 3개만 내 주세요.</p></li>
+  </ol>
+  <details class="note">
+    <summary>선생님·부모님께 (자세한 계획과 지도 팁)</summary>
+    <p>올려 주신 「4000 Essential English Words 1」 단어장 600단어 중 <b>Unit 1~10, 200단어</b>를 한 달 범위로 잡았어요. 8살 아이가 하루 20단어씩 600개를 몰아서 외우면 금방 지치고 ‘영어는 어렵다’는 마음이 생기기 쉬워요. 하루 10개를 확실히 내 것으로 만드는 경험이 자신감의 바탕이 돼요. 한 달을 잘 마치면 Unit 11부터 같은 방식으로 이어 가면 됩니다.</p>
+    <table><tr><th>요일 리듬</th><th>할 일</th><th>시간</th></tr>
+      <tr><td>1~5일차 (월~금)</td><td>새 단어 10개: 듣고 따라 말하기 → 뒤집기 카드 → 시험 15문제</td><td>15~20분</td></tr>
+      <tr><td>6일차 (토)</td><td>그 주 50단어 주간 시험 20문제 + 종이 시험지</td><td>20분</td></tr>
+      <tr><td>7일차 (일)</td><td>오답 복습 10문제 + 쉬운 구동사 2개 (구동사 500개 자료에서 골랐어요)</td><td>10분</td></tr>
+      <tr><td>29일차</td><td>오답노트 총정리 20문제</td><td>20분</td></tr>
+      <tr><td>30일차</td><td>200단어 최종 시험 30문제</td><td>25분</td></tr></table>
+    <ul>
+      <li><b>뜻은 대표 뜻 1~2개만.</b> 예: catch = 잡다. 여러 뜻은 나중에 문장 속에서 자연스럽게 늘려 가요.</li>
+      <li><b>철자는 짧은 단어(7글자 이하)만 시험</b>에 나와요. 긴 단어(appropriate, laboratory 등)는 뜻과 소리부터 익히고, 종이 시험지에서 보기를 보고 베껴 쓰는 정도면 충분해요.</li>
+      <li><b>틀려도 칭찬부터.</b> “틀린 단어 = 오늘 새로 알게 된 단어”라고 말해 주세요. 별 3개보다 ‘매일 한 것’에 도장을 찍어 주는 게 더 효과가 커요.</li>
+      <li><b>엄마 말로 퀴즈:</b> 저녁 먹으며 “지호야, ‘도착하다’가 영어로 뭐지?” 하고 3개만. 말로 대답하는 연습이 JET 스피킹 같은 말하기 시험에도 도움이 돼요.</li>
+      <li>구동사 500개 자료는 대부분 어른 회화용이라, 이번 달은 아이가 매일 쓰는 8개(wake up, get up, look for, get ready, sit down, line up, give up, cheer up)만 쉬는 날 보너스로 넣었어요.</li>
+      <li>기록은 이 기기의 브라우저에만 저장돼요. 같은 기기·같은 브라우저로 공부해 주세요. 발음은 기기의 영어 음성으로 나와요.</li>
+    </ul>
+  </details>`;
+  $('#kidName').onchange = e => { store.kid = e.target.value.trim(); save(); renderHome(); };
+  const gn = $('#goNext'); if (gn) gn.onclick = () => openDay(nx);
+  const tm = $('#todayMom'); if (tm) tm.onclick = () => openSend(dayMsg(today), '오늘 공부한 걸 엄마에게 보내자!');
+  document.querySelectorAll('.tile[data-n]').forEach(b => b.onclick = () => openDay(+b.dataset.n));
+}
+
+/* ---------- 하루 ---------- */
+function openDay(n){
+  const d = PLAN[n - 1];
+  const phase = d.t === 'learn' ? 'cards' : d.t === 'rest' ? 'bonus' : 'quiz';
+  go('day', { d, phase, ci: 0, reps: {}, fq: d.t === 'learn' ? shuffle(d.ws) : [], fi: 0, fshow: false, fknown: 0, fretry: {}, qs: phase === 'quiz' ? buildQs(d) : null, qi: 0, ans: [] });
+}
+const PHASES = { learn: [['cards', '① 듣고 따라 말하기'], ['flash', '② 뒤집기 카드'], ['quiz', '③ 오늘의 시험'], ['result', '④ 결과']],
+  rest: [['bonus', '① 보너스 구동사'], ['quiz', '② 오답 복습'], ['result', '③ 결과']],
+  week: [['quiz', '주간 시험'], ['result', '결과']], review: [['quiz', '총복습'], ['result', '결과']], final: [['quiz', '최종 시험'], ['result', '결과']] };
+function renderDay(){
+  const d = S.d, ph = PHASES[d.t], cur = ph.findIndex(p => p[0] === S.phase), lb = dayLabel(d);
+  $('#app').innerHTML = `
+  <div class="shead">
+    <button class="back" id="back">← 계획표</button>
+    <h2><span class="circ tnum" style="width:46px;height:46px;font-size:22px">${d.n}</span> 일차 <span class="tag t-${d.t}" style="font-size:18px">${TNAME[d.t]}</span></h2>
+    <span class="sp"></span>
+    <button class="btn sm" id="printBtn">🖨 시험지 인쇄</button>
+  </div>
+  <ol class="rail">${ph.map((p, i) => `<li class="${i === cur ? 'on' : i < cur ? 'fin' : ''}">${p[1]}</li>`).join('')}</ol>
+  <div class="stage"><section id="main"></section><aside class="side" id="side"></aside></div>`;
+  $('#back').onclick = () => go('home');
+  $('#printBtn').onclick = () => openPrint(d);
+  renderSideInfo();
+  ({ cards: renderCards, flash: renderFlash, quiz: renderQ, bonus: renderBonus, result: renderResult })[S.phase]();
+}
+function renderSideInfo(){
+  const d = S.d;
+  let html = '';
+  if (d.t === 'learn') html = `<div class="mini"><h4>오늘의 10단어</h4><ul>${d.ws.map(i => `<li><span class="en">${esc(W[i][0])}</span><span>${S.phase === 'flash' || S.phase === 'quiz' ? '' : esc(W[i][2].split(',')[0])}</span></li>`).join('')}</ul></div>`;
+  else if (d.t === 'rest') html = `<div class="mini"><h4>쉬는 날이에요 🌿</h4><ol><li>보너스 구동사 2개 듣고 따라 하기</li><li>오답 단어 10문제로 가볍게 복습</li></ol></div>`;
+  else html = `<div class="mini"><h4>${TNAME[d.t]} 안내</h4><ol><li>문제를 잘 읽고 천천히 풀어요</li><li>🔊 버튼은 여러 번 눌러도 돼요</li><li>틀린 단어는 오답노트로 쏙!</li></ol></div>`;
+  html += `<div class="mini" style="background:var(--peach);border-color:var(--peach-b)"><h4>오답노트 <span class="tnum">${wrongList().length}</span>개</h4><p style="margin:0;font-size:16px">${wrongList().slice(0, 8).map(i => esc(W[i][0])).join(', ') || '아직 없어요. 멋져요!'}</p></div>`;
+  $('#side').innerHTML = html;
+}
+const markEx = (x, f) => esc(x).replace(new RegExp('\\b' + f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b'), m => `<mark>${m}</mark>`);
+function renderCards(quiet){
+  const d = S.d, i = d.ws[S.ci], o = w(i), n = S.reps[i] || 0;
+  const allDone = d.ws.every(j => (S.reps[j] || 0) >= 3);
+  $('#main').innerHTML = `<div class="card">
+    <div class="sec"><h3><span class="circ">①</span> 듣고 따라 말하기</h3><span class="cnt tnum">${S.ci + 1}/10</span></div>
+    <div class="ask">${ch('songi', 'happy', 'bob')}<p class="bubble l">🔊 듣고 소리 내어 3번 따라 해 봐!<br>한 번 말할 때마다 동그라미를 콕!</p></div>
+    <div class="wcard">
+      <div class="top"><span>Unit ${o.u}</span><span class="pos">${esc(o.p)}</span></div>
+      <div class="big"><span class="word">${esc(o.w)}</span>${spk(o.w, 'lg')}</div>
+      <div class="ko">${esc(o.k)}</div>
+      <div class="ex">${spk(o.x)}<p>${markEx(o.x, o.f)}</p></div>
+      <div class="reps"><span>따라 말했어요</span>${[1, 2, 3].map(k => `<button class="rep ${n >= k ? 'on' : ''}" data-rep="${k}" aria-label="${k}번 말했어요">${n >= k ? '✔' : k}</button>`).join('')}</div>
+    </div>
+    <div class="dots">${d.ws.map((j, k) => `<button class="${k === S.ci ? 'on' : (S.reps[j] || 0) >= 3 ? 'done' : ''}" data-ci="${k}" aria-label="${k + 1}번째 단어"></button>`).join('')}</div>
+    <div class="acts">
+      <button class="btn" id="prev" ${S.ci === 0 ? 'disabled' : ''}>← 이전</button>
+      ${S.ci < 9 ? `<button class="btn pri" id="nextC">다음 단어 →</button>` : `<button class="btn pri" id="toFlash">${allDone ? '' : '다 했으면 '}뒤집기 카드로 →</button>`}
+    </div>
+  </div>`;
+  if (!quiet) setTimeout(() => say(o.w), 250);
+  const paintReps = () => { const m = S.reps[i] || 0; document.querySelectorAll('[data-rep]').forEach(b => { const k = +b.dataset.rep; b.classList.toggle('on', m >= k); b.textContent = m >= k ? '✔' : k; }); const dot = document.querySelector(`[data-ci="${S.ci}"]`); if (dot) dot.classList.toggle('done', m >= 3); };
+  document.querySelectorAll('[data-rep]').forEach(b => b.onclick = () => { const k = +b.dataset.rep, m = S.reps[i] || 0; S.reps[i] = m >= k ? k - 1 : k; paintReps(); if (S.reps[i] === 3 && S.ci < 9){ const at = S.ci; setTimeout(() => { if (S.view === 'day' && S.phase === 'cards' && S.ci === at && S.d === d){ S.ci++; renderCards(); } }, 700); } });
+  document.querySelectorAll('[data-ci]').forEach(b => b.onclick = () => { S.ci = +b.dataset.ci; renderCards(); });
+  $('#prev').onclick = () => { S.ci--; renderCards(); };
+  const nc = $('#nextC'); if (nc) nc.onclick = () => { S.ci++; renderCards(); };
+  const tf = $('#toFlash'); if (tf) tf.onclick = () => { S.phase = 'flash'; renderDay(); };
+}
+function renderFlash(){
+  const q = S.fq;
+  if (S.fi >= q.length){ S.phase = 'quiz'; S.qs = buildQs(S.d); S.qi = 0; S.ans = []; return renderDay(); }
+  const i = q[S.fi], o = w(i);
+  $('#main').innerHTML = `<div class="card">
+    <div class="sec"><h3><span class="circ">②</span> 뒤집기 카드</h3><span class="cnt tnum">남은 카드 ${q.length - S.fi}</span></div>
+    <div class="ask">${ch('mongi', S.fshow ? 'wow' : 'think')}<p class="bubble l">${S.fshow ? '맞게 떠올렸어? 솔직하게 골라 줘!' : '뜻을 먼저 머릿속으로 말해 보고<br>카드를 눌러 뒤집어 봐!'}</p></div>
+    <button class="flash" id="flip" aria-label="카드 뒤집기">
+      <span style="display:grid;gap:10px;justify-items:center"><span class="word">${esc(o.w)}</span>${S.fshow ? `<span class="ko">${esc(o.k)}</span>` : '<span class="hint">톡! 눌러서 뒤집기</span>'}</span>
+    </button>
+    <div class="acts">${spk(o.w)}<span style="flex:1"></span>
+      ${S.fshow ? `<button class="btn" id="again">🤔 아직 헷갈려요</button><button class="btn pri" id="know">😊 알았어요!</button>` : `<button class="btn" id="skipF">카드 건너뛰고 시험 보기</button>`}
+    </div>
+  </div>`;
+  $('#flip').onclick = () => { S.fshow = !S.fshow; if (S.fshow) say(o.w); renderFlash(); };
+  const k = $('#know'); if (k) k.onclick = () => { S.fi++; S.fshow = false; renderFlash(); };
+  const a = $('#again'); if (a) a.onclick = () => { S.fretry[i] = (S.fretry[i] || 0) + 1; if (S.fretry[i] <= 2) q.push(i); S.fi++; S.fshow = false; renderFlash(); };
+  const s = $('#skipF'); if (s) s.onclick = () => { S.fi = q.length; renderFlash(); };
+}
+function renderBonus(){
+  const d = S.d;
+  $('#main').innerHTML = `<div class="card">
+    <div class="sec"><h3><span class="circ">①</span> 보너스 구동사</h3><span class="cnt">2개</span></div>
+    <div class="ask">${ch('bookie', 'cheer', 'hop')}<p class="bubble l">쉬는 날엔 생활 영어 두 개만!<br>듣고 문장을 따라 말해 봐~</p></div>
+    ${d.pv.map(k => { const [e, ko, x, xk] = PV[k]; return `<div class="pvcard"><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span class="word">${esc(e)}</span>${spk(e)}<span class="ko">${esc(ko)}</span></div><div class="ex">${spk(x)}<p>${esc(x)}<small>${esc(xk)}</small></p></div></div>`; }).join('')}
+    <p style="font-family:var(--f-text);font-size:15px;color:var(--ink-2);margin:4px 0 0">💡 엄마 미션: 오늘 하루 이 표현을 실제로 한 번씩 써 주세요. (예: 아침에 “${esc(PV[d.pv[0]][0])}!”)</p>
+    <div class="acts"><button class="btn pri" id="toQ">오답 복습 10문제 →</button></div>
+  </div>`;
+  $('#toQ').onclick = () => { S.phase = 'quiz'; S.qs = buildQs(d); S.qi = 0; S.ans = []; renderDay(); };
+}
+const QTITLE = { mean: '뜻 고르기', eng: '영어 고르기', listen: '듣고 고르기', spell: '철자 쓰기', cloze: '문장 완성' };
+const QASK = { mean: '이 단어의 뜻은 뭘까?', eng: '이 뜻을 가진 영어 단어는?', listen: '🔊 잘 듣고 들린 단어를 골라 봐!', spell: '뜻을 보고 영어로 써 봐! 첫 글자는 알려 줄게.', cloze: '빈칸에 들어갈 단어는?' };
+function renderQ(){
+  const q = S.qs[S.qi], a = S.ans[S.qi], n = S.qs.length, o = w(q.i);
+  const isReview = S.d.t === 'learn' && !S.d.ws.includes(q.i);
+  let prompt = '';
+  if (q.kind === 'mean') prompt = `<span class="word">${esc(o.w)}</span>${spk(o.w)}`;
+  else if (q.kind === 'eng') prompt = `<span class="ko">${esc(o.k)}</span>`;
+  else if (q.kind === 'listen') prompt = `${spk(o.w, 'lg')}<span class="hint2" style="text-align:center">여러 번 눌러 들어도 돼요</span>`;
+  else if (q.kind === 'cloze') prompt = `<span class="sent">${esc(o.x).replace(new RegExp('\\b' + o.f + '\\b'), a ? `<mark style="background:var(--hl-y)">${esc(o.f)}</mark>` : '<u>&nbsp;</u>')}</span><span style="font-size:18px;color:var(--ink-2)">힌트: ${esc(o.k)}</span>`;
+  else prompt = `<span class="ko">${esc(o.k)}</span><span class="blanks" aria-label="${o.w.length}글자">${esc(o.w[0])}${' _'.repeat(o.w.length - 1)}</span>`;
+  const enOpts = q.kind !== 'mean';
+  const yay = YAY[S.qi % YAY.length], oops = OOPS[S.qi % OOPS.length];
+  $('#main').innerHTML = `<div class="card">
+    <div class="sec"><h3><span class="circ">${S.d.t === 'learn' ? '③' : S.d.t === 'rest' ? '②' : '✎'}</span> ${QTITLE[q.kind]}${isReview ? ' <span class="tag t-review" style="font-size:15px">복습</span>' : ''}</h3><span class="cnt tnum">${S.qi + 1}/${n}</span></div>
+    <div class="qbar" aria-hidden="true"><i style="transform:scaleX(${(S.qi + (a ? 1 : 0)) / n})"></i></div>
+    <div class="ask">${ch(['songi', 'mongi', 'bookie'][S.qi % 3], a ? (a.ok ? 'wow' : 'oops') : 'think', a ? 'hop' : '')}<p class="bubble l">${QASK[q.kind]}</p></div>
+    <div class="prompt">${prompt}</div>
+    ${q.kind === 'spell' ? `<div class="spell"><label class="sr" for="spIn">영어로 쓰기</label><input id="spIn" autocomplete="off" autocapitalize="off" spellcheck="false" value="${a ? esc(a.val) : ''}" ${a ? `disabled class="${a.ok ? 'ok' : 'no'}"` : ''} placeholder="${esc(o.w[0])}…"> ${a ? '' : '<button class="btn pri" id="spOk">확인</button>'}</div>`
+      : `<ul class="opts">${q.opts.map((op, k) => {
+      let cls = 'opt' + (enOpts ? ' enopt' : '');
+      if (a){ if (op.c) cls += ' right'; else if (a.pick === k) cls += ' wrong'; else cls += ' dim'; }
+      return `<li><button class="${cls}" data-k="${k}" ${a ? 'disabled' : ''}><span class="k">${a && op.c ? '✔' : a && a.pick === k ? '✕' : k + 1}</span><span>${esc(op.t)}</span></button></li>`;
+    }).join('')}</ul>`}
+    ${a ? `<div class="fb ${a.ok ? 'ok' : 'no'}">${ch(a.ok ? 'songi' : 'mongi', a.ok ? 'cheer' : 'oops')}<div class="grow"><h4>${a.ok ? yay : oops}</h4><p><b class="en">${esc(o.w)}</b> = ${esc(o.k)}</p></div>${spk(o.w)}</div>` : ''}
+    <div class="acts">${a ? `<button class="btn pri" id="nextQ">${S.qi + 1 < n ? '다음 문제 →' : '결과 보기 →'}</button>` : ''}</div>
+    ${!a && q.kind !== 'spell' ? '<p class="hint2">숫자 키 1~4로도 고를 수 있어</p>' : ''}
+  </div>`;
+  if (!a && q.kind === 'listen') setTimeout(() => say(o.w), 300);
+  document.querySelectorAll('.opt').forEach(b => b.onclick = () => choose(+b.dataset.k));
+  const inp = $('#spIn');
+  if (inp && !a){ inp.focus(); inp.onkeydown = e => { if (e.key === 'Enter') checkSpell(); }; $('#spOk').onclick = checkSpell; }
+  const nx = $('#nextQ'); if (nx){ nx.onclick = nextQ; nx.focus({ preventScroll: true }); }
+}
+function choose(k){ if (S.ans[S.qi]) return; const q = S.qs[S.qi]; S.ans[S.qi] = { pick: k, ok: !!q.opts[k].c }; afterAns(); }
+function checkSpell(){ const v = $('#spIn').value.trim(); if (!v) return; const q = S.qs[S.qi]; S.ans[S.qi] = { val: v, ok: v.toLowerCase() === W[q.i][0].toLowerCase() }; afterAns(); }
+function afterAns(){ const a = S.ans[S.qi]; const q = S.qs[S.qi]; if (a.ok) setTimeout(() => say(W[q.i][0]), 120); renderQ(); }
+function nextQ(){ if (S.qi + 1 < S.qs.length){ S.qi++; renderQ(); } else finish(); }
+document.addEventListener('keydown', e => {
+  if (S.view !== 'day' || S.phase !== 'quiz' || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (document.activeElement && document.activeElement.id === 'spIn') return;
+  const q = S.qs && S.qs[S.qi]; if (!q || q.kind === 'spell' || S.ans[S.qi]) return;
+  if (/^[1-4]$/.test(e.key)) choose(+e.key - 1);
+});
+function finish(){
+  const d = S.d, total = S.qs.length, score = S.ans.filter(a => a && a.ok).length, pct = score / total;
+  const stars = pct >= .9 ? 3 : pct >= .7 ? 2 : pct >= .4 ? 1 : 0;
+  const wrong = [], right = [];
+  S.qs.forEach((q, k) => (S.ans[k] && S.ans[k].ok ? right : wrong).push(q.i));
+  wrong.forEach(i => store.wrong[i] = (store.wrong[i] || 0) + 1);
+  right.forEach(i => { if (store.wrong[i]) { store.wrong[i]--; if (!store.wrong[i]) delete store.wrong[i]; } });
+  const prev = store.days[d.n];
+  store.days[d.n] = { best: Math.max(score, prev ? prev.best : 0), total, stars: Math.max(stars, prev ? prev.stars : 0), last: score };
+  const said = d.t === 'learn' ? d.ws.filter(i => (S.reps[i] || 0) >= 3).length : null;
+  const rec = { n: d.n, type: d.t, score, total, stars, t: Date.now(), wrong: [...new Set(wrong)], said, words: d.t === 'learn' ? d.ws : null };
+  store.log.push(rec); if (store.log.length > 200) store.log = store.log.slice(-200);
+  save();
+  S.phase = 'result'; S.result = rec; renderDay();
+}
+function renderResult(){
+  const r = S.result, d = S.d;
+  const msg = r.stars === 3 ? '우와, 완벽해!<br>오늘 단어는 이제 네 거야!' : r.stars === 2 ? '아주 잘했어!<br>틀린 단어만 한 번 더 들어 보자.' : r.stars === 1 ? '오늘도 해낸 게 대단해!<br>오답노트가 다시 알려 줄 거야.' : '괜찮아, 처음은 다 어려워!<br>카드부터 다시 보고 도전하자!';
+  const nx = d.n < 30 ? d.n + 1 : null;
+  $('#main').innerHTML = `<div class="card">
+    <div class="sec"><h3><span class="circ">✿</span> 결과</h3><span class="cnt">${d.n}일차 · ${TNAME[d.t]}</span></div>
+    <div class="score"><div class="big tnum">${r.score}<small>/${r.total}</small></div>${starsHtml(r.stars, 'stars bigstars')}</div>
+    <div class="resrow">${ch('songi', r.stars >= 2 ? 'cheer' : 'happy', 'hop')}<div class="bubble l pink">${msg}${d.n === 30 ? '<br><b>30일 완주 축하해! 🎉</b>' : ''}</div>${r.stars === 3 ? ch('mongi', 'cheer', 'bob') : ''}</div>
+    ${r.wrong.length ? `<h4 style="margin:16px 0 0;font-size:22px">오답노트에 넣은 단어 (${r.wrong.length})</h4><ul class="wl">${r.wrong.map(i => `<li><b class="en">${esc(W[i][0])}</b> ${esc(W[i][2])} ${spk(W[i][0])}</li>`).join('')}</ul>` : '<p style="font-size:21px;margin:14px 0 0">틀린 단어가 하나도 없어요! 💯</p>'}
+    <div class="momsend">${ch('mongi', 'happy', 'bob')}<div><b>엄마에게 결과를 보내 볼까?</b><span>점수와 틀린 단어가 정리돼요</span></div><button class="btn pri" id="toMom">💌 엄마에게 보내기</button></div>
+    <div class="acts">
+      <button class="btn" id="homeB">계획표로</button>
+      <button class="btn" id="again">다시 하기</button>
+      ${nx ? `<button class="btn pri" id="nextD">${nx}일차 →</button>` : ''}
+    </div>
+  </div>`;
+  $('#toMom').onclick = () => openSend(resultMsg(r), '엄마에게 결과를 보내자!');
+  $('#homeB').onclick = () => go('home');
+  $('#again').onclick = () => openDay(d.n);
+  const nd = $('#nextD'); if (nd) nd.onclick = () => openDay(nx);
+}
+
+/* ---------- 엄마에게 보내기 ---------- */
+const WD = ['일', '월', '화', '수', '목', '금', '토'];
+function dstr(t){ const d = new Date(t); const h = d.getHours(); return `${d.getMonth() + 1}월 ${d.getDate()}일(${WD[d.getDay()]}) ${h < 12 ? '오전' : '오후'} ${h % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')}`; }
+const dayKey = t => { const d = new Date(t); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+const stars3 = n => '★'.repeat(n) + '☆'.repeat(3 - n);
+function oneMsg(r, full){
+  const d = PLAN[r.n - 1], lb = dayLabel(d);
+  const lines = [`📘 ${r.n}일차 ${TNAME[r.type]} (${lb.ko}) ${r.score}/${r.total}점 ${stars3(r.stars)}`];
+  if (full && r.words) lines.push(`   오늘 단어: ${r.words.map(i => W[i][0]).join(', ')}`);
+  if (r.said != null) lines.push(`   🗣 따라 말하기 3번 완료: ${r.said}/10단어`);
+  lines.push(r.wrong.length ? `   ❌ 틀린 단어: ${r.wrong.map(i => `${W[i][0]}(${W[i][2].split(',')[0]})`).join(', ')}` : '   ✅ 모두 맞았어요!');
+  return lines.join('\n');
+}
+function footer(){
+  const done = PLAN.filter(d => store.days[d.n]).length, wr = wrongList();
+  return `\n📒 오답노트: ${wr.length}개${wr.length ? ` (${wr.slice(0, 6).map(i => W[i][0]).join(', ')}${wr.length > 6 ? ' …' : ''})` : ''}\n🗓 30일 중 ${done}일 완료\n\n👩 엄마 미션: 틀린 단어로 ‘말로 퀴즈’ 3개 내 주세요!`;
+}
+function resultMsg(r){ return `💌 [달달맘의 영어단어 30일] ${kidName() || '우리 아이'} 결과\n${dstr(r.t)}\n\n${oneMsg(r, true)}\n${footer()}`; }
+function dayMsg(rs){
+  const sum = rs.reduce((a, r) => a + r.score, 0), tot = rs.reduce((a, r) => a + r.total, 0);
+  return `💌 [달달맘의 영어단어 30일] ${kidName() || '우리 아이'} 오늘 공부 (${dstr(rs[rs.length - 1].t).split(' ').slice(0, 2).join(' ')})\n${rs.length}번 공부 · 모두 ${sum}/${tot}점\n\n${rs.map(r => oneMsg(r, false)).join('\n')}\n${footer()}`;
+}
+function openSend(text, title){
+  const old = $('#sendDlg'); if (old) old.remove();
+  const wrap = document.createElement('div'); wrap.id = 'sendDlg'; wrap.className = 'send-back';
+  wrap.innerHTML = `<div class="send" role="dialog" aria-modal="true" aria-labelledby="sendT">
+    <div class="send-top">${ch('songi', 'cheer')}<div class="bubble l pink" id="sendT">${esc(title)}</div></div>
+    <ol class="send-steps"><li><span class="circ">1</span> <b>복사하기</b>를 눌러요</li><li><span class="circ">2</span> 카톡에서 엄마 대화방을 열어요</li><li><span class="circ">3</span> 길게 눌러 <b>붙여넣기</b> → 보내기!</li></ol>
+    <label class="sr" for="sendTxt">보낼 내용</label>
+    <textarea id="sendTxt" readonly rows="10">${esc(text)}</textarea>
+    <p class="send-msg" id="sendMsg" aria-live="polite"></p>
+    <div class="acts">
+      <button class="btn" id="sendClose">닫기</button>
+      <a class="btn" id="sendSms" href="sms:?&body=${encodeURIComponent(text)}">문자로</a>
+      <button class="btn pri" id="sendCopy">복사하기</button>
+    </div></div>`;
+  document.body.appendChild(wrap);
+  const ta = $('#sendTxt'), msg = $('#sendMsg');
+  const close = () => { wrap.remove(); document.removeEventListener('keydown', onEsc); };
+  const onEsc = e => { if (e.key === 'Escape') close(); };
+  document.addEventListener('keydown', onEsc);
+  wrap.addEventListener('click', e => { if (e.target === wrap) close(); });
+  $('#sendClose').onclick = close;
+  $('#sendCopy').onclick = () => {
+    const fallback = () => { ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length); try { document.execCommand('copy'); msg.textContent = '복사했어요! 카톡에 붙여 넣어 보내요 💕'; } catch (e) { msg.textContent = '글이 선택됐어요. 길게 눌러 복사해 주세요.'; } };
+    try { navigator.clipboard.writeText(text).then(() => { msg.textContent = '복사했어요! 이제 카톡에 붙여 넣어 엄마에게 보내요 💕'; $('#sendCopy').textContent = '복사 완료 ✔'; }, fallback); } catch (e) { fallback(); }
+  };
+  $('#sendSms').addEventListener('click', () => { msg.textContent = '문자 앱이 열리지 않으면 복사하기를 눌러 주세요.'; });
+  $('#sendCopy').focus();
+}
+
+/* ---------- 종이 시험지 ---------- */
+function openPrint(d){
+  const r = rng(d.n * 7919 + Date.now() % 100000);
+  const head = (title, sub) => `<div class="ph"><div><div style="font-family:var(--f-hand);font-size:13pt;color:#888">달달맘의 영어단어 30일 · ${d.n}일차 ${TNAME[d.t]}</div><h1>${title}</h1>${sub ? `<div class="tip">${sub}</div>` : ''}</div><div class="meta"><span>이름: ${esc(kidName()) || '________'}</span><span>날짜: ____월 ____일</span><span>점수: ______</span></div></div>`;
+  const qMean = (list, start) => `<div class="grid2">${list.map((i, k) => `<div class="q"><span class="n">${start + k}.</span><span class="w">${esc(W[i][0])}</span><span class="line"></span></div>`).join('')}</div>`;
+  const qEng = (list, start, hint) => `<div class="grid2">${list.map((i, k) => `<div class="q"><span class="n">${start + k}.</span><span style="min-width:130px">${esc(W[i][2])}</span><span class="line">${hint ? `<span class="en" style="color:#999">${esc(W[i][0][0])}</span>` : ''}</span></div>`).join('')}</div>`;
+  const qCloze = (list, start) => list.map((i, k) => `<div class="q"><span class="n">${start + k}.</span><span class="s">${esc(W[i][3]).replace(new RegExp('\\b' + W[i][4] + '\\b'), '__________')}</span></div>`).join('');
+  const box = list => `<div class="box">${shuffle(list.map(i => W[i][0]), r).map(x => `<span>${esc(x)}</span>`).join('')}</div>`;
+  const boxF = list => `<div class="box">${shuffle(list.map(i => W[i][4]), r).map(x => `<span>${esc(x)}</span>`).join('')}</div>`;
+  const keyM = (list, start) => `<div class="grid2">${list.map((i, k) => `<div class="q"><span class="n">${start + k}.</span><span class="w">${esc(W[i][0])}</span><span class="ans">${esc(W[i][2])}</span></div>`).join('')}</div>`;
+  const keyE = (list, start, f = 0) => `<div class="grid2">${list.map((i, k) => `<div class="q"><span class="n">${start + k}.</span><span style="min-width:120px">${esc(W[i][2])}</span><span class="ans en">${esc(W[i][f])}</span></div>`).join('')}</div>`;
+  let sheet = '', key = '';
+  const sec = (c, t, tip) => `<h2><span class="c">${c}</span>${t}</h2>${tip ? `<div class="tip">${tip}</div>` : ''}`;
+  if (d.t === 'learn'){
+    const A = shuffle(d.ws, r), B = shuffle(d.ws, r), C = reviewFor(d);
+    const lb = dayLabel(d);
+    sheet = head('오늘의 단어 시험', `${lb.ko} · ${lb.en}`)
+      + sec('A', '영어를 보고 뜻을 쓰세요.') + qMean(A, 1)
+      + sec('B', '뜻을 보고 영어로 쓰세요.', '보기에서 골라 또박또박 베껴 써요.') + box(B) + qEng(B, 11)
+      + (C.length ? sec('C', '복습! 지난 단어의 뜻을 쓰세요.') + qMean(C, 21) : '')
+      + `<div class="chk">🗣 오늘 단어 소리 내어 3번씩 읽기 ☐ &nbsp;&nbsp; 예문 읽기 ☐ &nbsp;&nbsp; 엄마 확인 (서명) ________</div>`;
+    key = `<h1>답지 · ${d.n}일차</h1>` + sec('A', '') + keyM(A, 1) + sec('B', '') + keyE(B, 11) + (C.length ? sec('C', '') + keyM(C, 21) : '');
+  } else if (d.t === 'rest'){
+    const pool = learnedUpTo(d.n), wr = wrongList(pool).slice(0, 12), A = wr.concat(shuffle(pool.filter(i => !wr.includes(i)), r)).slice(0, 12);
+    sheet = head('쉬는 날 복습지', '틀렸던 단어부터 나와요')
+      + sec('A', '영어를 보고 뜻을 쓰세요.') + qMean(A, 1)
+      + sec('B', '보너스 구동사 따라 쓰기') + d.pv.map(k => `<div class="q"><span class="w" style="min-width:120px">${esc(PV[k][0])}</span><span>${esc(PV[k][1])}</span></div><div class="q"><span class="s">${esc(PV[k][2])}</span></div><div class="q"><span class="line"></span></div>`).join('');
+    key = `<h1>답지 · ${d.n}일차</h1>` + sec('A', '') + keyM(A, 1);
+  } else {
+    const pool = d.t === 'review' ? learnedUpTo(28) : d.ws;
+    const base = d.t === 'review' ? reviewPool29() : shuffle(pool, r);
+    const nA = d.t === 'final' ? 20 : 15, nB = d.t === 'final' ? 15 : 10, nC = 10;
+    const pickU = shuffle(base.length >= nA + nB + nC ? base : base.concat(shuffle(pool.filter(i => !base.includes(i)), r)), r);
+    const A = pickU.slice(0, nA), B = pickU.slice(nA, nA + nB), C = pickU.slice(nA + nB, nA + nB + nC);
+    sheet = head(d.t === 'final' ? '200단어 최종 시험' : d.t === 'review' ? '오답노트 총복습 시험' : `${d.wk}주 주간 시험`, d.t === 'review' ? '오답노트 단어가 먼저 나와요' : '')
+      + sec('A', '영어를 보고 뜻을 쓰세요.') + qMean(A, 1)
+      + sec('B', '뜻을 보고 영어로 쓰세요.', '첫 글자 힌트를 보고 써요.') + qEng(B, nA + 1, true)
+      + sec('C', '빈칸에 알맞은 단어를 보기에서 골라 쓰세요.') + boxF(C) + qCloze(C, nA + nB + 1);
+    key = `<h1>답지 · ${d.n}일차</h1>` + sec('A', '') + keyM(A, 1) + sec('B', '') + keyE(B, nA + 1) + sec('C', '') + keyE(C, nA + nB + 1, 4);
+  }
+  const old = $('#printView'); if (old) old.remove();
+  const v = document.createElement('div'); v.id = 'printView';
+  v.innerHTML = `<div class="pv-bar"><button class="btn" id="pvClose">← 닫기</button><label class="btn sm" style="cursor:pointer"><input type="checkbox" id="pvKey" checked> 답지도 함께</label><button class="btn" id="pvNew">문제 섞기</button><button class="btn pri" id="pvPrint">🖨 인쇄하기</button><p id="pvMsg" style="flex-basis:100%;text-align:center;margin:0;font-size:17px;color:var(--ink-2)">인쇄 버튼이 안 되면 함께 드린 <b>시험지 PDF</b>를 인쇄하거나, 이 화면을 캡처해서 쓰세요.</p></div>
+    <div class="paper">${sheet}</div><div class="paper key" id="pvKeyPage">${key}</div>`;
+  document.body.appendChild(v);
+  $('#pvClose').onclick = () => v.remove();
+  $('#pvNew').onclick = () => openPrint(d);
+  $('#pvKey').onchange = e => { $('#pvKeyPage').hidden = !e.target.checked; };
+  $('#pvPrint').onclick = () => { try { window.print(); } catch (e) {} $('#pvMsg').innerHTML = '인쇄 창이 안 열렸다면 이 화면에서는 인쇄가 막혀 있는 거예요. 함께 드린 <b>시험지 PDF</b>를 인쇄해 주세요.'; };
+  v.scrollTop = 0;
+}
+
+render();
+if ('serviceWorker' in navigator && location.protocol === 'https:') { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
+</script>
+</body></html>
